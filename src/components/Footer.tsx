@@ -13,6 +13,7 @@ interface FooterProps {
 const DEFAULT_QUICK_LINKS = [
   { name: "Trang chủ", href: "/" },
   { name: "Giới thiệu doanh nghiệp", href: "/gioi-thieu" },
+  { name: "Sơ đồ tổ chức", href: "/so-do-to-chuc" },
   { name: "Lĩnh vực hoạt động", href: "/linh-vuc-hoat-dong" },
   { name: "Công trình tiêu biểu", href: "/cong-trinh" },
   { name: "Tin tức & Sự kiện", href: "/tin-tuc" },

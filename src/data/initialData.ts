@@ -60,6 +60,7 @@ export const initialCompanySettings: CompanySettings = {
       href: "/gioi-thieu",
       children: [
         { name: "Tổng quan doanh nghiệp", href: "/gioi-thieu" },
+        { name: "Sơ đồ tổ chức", href: "/so-do-to-chuc" },
         { name: "Lĩnh vực hoạt động", href: "/linh-vuc-hoat-dong" },
       ],
     },
@@ -87,6 +88,7 @@ export const initialCompanySettings: CompanySettings = {
   footerQuickLinksJson: JSON.stringify([
     { name: "Trang chủ", href: "/" },
     { name: "Giới thiệu doanh nghiệp", href: "/gioi-thieu" },
+    { name: "Sơ đồ tổ chức", href: "/so-do-to-chuc" },
     { name: "Lĩnh vực hoạt động", href: "/linh-vuc-hoat-dong" },
     { name: "Công trình tiêu biểu", href: "/cong-trinh" },
     { name: "Tin tức & Sự kiện", href: "/tin-tuc" },

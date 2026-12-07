@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ChevronRight, ChevronDown } from "lucide-react";
 import { CompanySettings } from "@/types";
+import { NavItem, parseHeaderNavItems } from "@/lib/nav";
 
 interface HeaderProps {
   hotline?: string;
@@ -15,28 +16,6 @@ interface HeaderProps {
   email?: string;
   settings?: CompanySettings;
 }
-
-interface NavItem {
-  name: string;
-  href: string;
-  children?: { name: string; href: string }[];
-}
-
-const DEFAULT_NAV_LINKS: NavItem[] = [
-  { name: "Trang chủ", href: "/" },
-  {
-    name: "Giới thiệu",
-    href: "/gioi-thieu",
-    children: [
-      { name: "Tổng quan doanh nghiệp", href: "/gioi-thieu" },
-      { name: "Lĩnh vực hoạt động", href: "/linh-vuc-hoat-dong" },
-    ],
-  },
-  { name: "Công trình", href: "/cong-trinh" },
-  { name: "Tin tức", href: "/tin-tuc" },
-  { name: "Tuyển dụng", href: "/tuyen-dung" },
-  { name: "Liên hệ", href: "/lien-he" },
-];
 
 export default function Header({
   hotline = "0966.700.045",
@@ -71,17 +50,10 @@ export default function Header({
   const currentCtaText =
     settings?.headerCtaText || "Hotline 24/7";
 
-  const navLinks = useMemo<NavItem[]>(() => {
-    if (settings?.headerNavItemsJson) {
-      try {
-        const parsed = JSON.parse(settings.headerNavItemsJson);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch {
-        // Fallback
-      }
-    }
-    return DEFAULT_NAV_LINKS;
-  }, [settings?.headerNavItemsJson]);
+  const navLinks = useMemo<NavItem[]>(
+    () => parseHeaderNavItems(settings?.headerNavItemsJson),
+    [settings?.headerNavItemsJson]
+  );
 
   useEffect(() => {
     setAboutDropdownOpen(false);

@@ -21,17 +21,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { CompanySettings } from "@/types";
-
-interface NavSubItem {
-  name: string;
-  href: string;
-}
-
-interface NavItem {
-  name: string;
-  href: string;
-  children?: NavSubItem[];
-}
+import { NavItem, DEFAULT_NAV_LINKS, parseHeaderNavItems } from "@/lib/nav";
 
 interface AdminHeaderEditorProps {
   settings: CompanySettings;
@@ -40,22 +30,6 @@ interface AdminHeaderEditorProps {
   onUploadImage?: (file: File) => Promise<string | null>;
   isUploadingImage?: boolean;
 }
-
-const DEFAULT_NAV_ITEMS: NavItem[] = [
-  { name: "Trang chủ", href: "/" },
-  {
-    name: "Giới thiệu",
-    href: "/gioi-thieu",
-    children: [
-      { name: "Tổng quan doanh nghiệp", href: "/gioi-thieu" },
-      { name: "Lĩnh vực hoạt động", href: "/linh-vuc-hoat-dong" },
-    ],
-  },
-  { name: "Công trình", href: "/cong-trinh" },
-  { name: "Tin tức", href: "/tin-tuc" },
-  { name: "Tuyển dụng", href: "/tuyen-dung" },
-  { name: "Liên hệ", href: "/lien-he" },
-];
 
 export default function AdminHeaderEditor({
   settings,
@@ -74,17 +48,9 @@ export default function AdminHeaderEditor({
     headerCtaText: settings.headerCtaText || "Hotline 24/7",
   });
 
-  const [navItems, setNavItems] = useState<NavItem[]>(() => {
-    if (settings.headerNavItemsJson) {
-      try {
-        const parsed = JSON.parse(settings.headerNavItemsJson);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch {
-        // fallback
-      }
-    }
-    return DEFAULT_NAV_ITEMS;
-  });
+  const [navItems, setNavItems] = useState<NavItem[]>(() =>
+    parseHeaderNavItems(settings.headerNavItemsJson)
+  );
 
   const [activeSubmenuIndex, setActiveSubmenuIndex] = useState<number | null>(null);
 
@@ -101,12 +67,7 @@ export default function AdminHeaderEditor({
     });
 
     if (settings.headerNavItemsJson) {
-      try {
-        const parsed = JSON.parse(settings.headerNavItemsJson);
-        if (Array.isArray(parsed) && parsed.length > 0) setNavItems(parsed);
-      } catch {
-        // ignore
-      }
+      setNavItems(parseHeaderNavItems(settings.headerNavItemsJson));
     }
   }, [settings]);
 
@@ -170,7 +131,7 @@ export default function AdminHeaderEditor({
 
   const handleResetNav = () => {
     if (confirm("Khôi phục danh sách Menu điều hướng về mặc định ban đầu?")) {
-      setNavItems(DEFAULT_NAV_ITEMS);
+      setNavItems(DEFAULT_NAV_LINKS);
     }
   };
 
