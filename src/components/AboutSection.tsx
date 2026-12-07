@@ -14,7 +14,7 @@ export default function AboutSection() {
             {/* Image Box with zoom on hover */}
             <div className="relative rounded-[3px] overflow-hidden shadow-lg aspect-[16/11] w-full bg-slate-100 border border-slate-200">
               <Image
-                src="https://res.cloudinary.com/syjvx1ly/image/upload/v1791448309/trunghai_media/c85om14irbhlvkavf8qo.png"
+                src="https://res.cloudinary.com/syjvx1ly/image/upload/v1792657403/trunghai_media/q07gwe2nlozdwv72k0zq.jpg"
                 alt="Tập thể cán bộ công nhân viên Công ty Trung Hải"
                 fill
                 priority
