@@ -43,7 +43,7 @@ export default function ServicesPageClient({ settings }: ServicesPageClientProps
       shortDesc: "Làm chủ công nghệ đào hầm NATM tiêu chuẩn quốc tế, thi công khoan nổ mìn vi sai và vỏ hầm vĩnh cửu.",
       fullDesc:
         "Làm chủ toàn diện công nghệ thi công công trình ngầm và hầm giao thông xuyên núi qua các vùng địa chất đứt gãy phức tạp bậc nhất. Trung Hải triển khai quy trình kỹ thuật khép kín từ khâu đào mở gương, chống đỡ sơ bộ tức thời, quan trắc biến dạng đá số hóa đến thi công vỏ hầm bê tông vĩnh cửu và lắp đặt hệ thống cơ điện hầm (M&E/ITS), đáp ứng nghiêm ngặt các quy chuẩn kỹ thuật quốc gia về công trình giao thông cấp đặc biệt.",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/h%C3%ACnh%2010.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1794459625/trunghai_media/vq1m47aej1q7ubsfcszk.jpg",
       iconName: "mountain",
       techHighlights: [
         "Phương pháp đào hầm NATM (New Austrian Tunnelling Method) chuẩn quốc tế, phân chia gương đào linh hoạt theo cấp địa chất",
@@ -67,7 +67,7 @@ export default function ServicesPageClient({ settings }: ServicesPageClientProps
       shortDesc: "Thi công nền mặt đường cấp cao, thảm bê tông nhựa Polyme cải tiến chịu tải trọng nặng và chống hằn lún.",
       fullDesc:
         "Năng lực thi công các gói thầu xây lắp quy mô lớn trên các tuyến cao tốc huyết mạch Bắc - Nam và các tuyến Quốc lộ trọng điểm quốc gia theo tiêu chuẩn TCVN 5729:2012. Từ công tác xử lý nền đất yếu phức tạp, đào đắp nền đường phân lớp kiểm soát độ chặt K98 đến dây chuyền thảm bê tông nhựa Polymer kháng hằn lún vệt bánh xe, mang lại những cung đường có độ êm thuận cao và tuổi thọ vận hành bền vững.",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/trangchu.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1793261171/trunghai_media/hiyiakbiyecai4oocrn0.jpg",
       iconName: "route",
       techHighlights: [
         "Xử lý nền đất yếu chuyên sâu: Bấc thấm (PVD) kết hợp gia tải nén chặt, cọc xi măng đất (CDM) và vải địa kỹ thuật cường độ cao",
@@ -91,7 +91,7 @@ export default function ServicesPageClient({ settings }: ServicesPageClientProps
       shortDesc: "Thi công cọc khoan nhồi ngàm sâu lòng đá, đúc và lao lắp dầm Super T, công nghệ đúc hẫng cân bằng nhịp lớn.",
       fullDesc:
         "Đơn vị thi công kết cấu công trình cầu quy mô lớn, từ các cầu cạn vượt nút giao cao tốc đến các cầu vượt sông lớn khẩu độ dài. Chúng tôi làm chủ các kỹ thuật đúc hẫng cân bằng nhịp lớn, cọc khoan nhồi đường kính lớn ngàm sâu trong địa tầng lòng sông, cùng dây chuyền đúc và lao lắp dầm dự ứng lực chính xác đến từng milimet, đảm bảo tiêu chuẩn thiết kế cầu đường bộ TCVN 11823:2017.",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_3970.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1792656008/trunghai_media/jpxoblpayxzoqcipliar.jpg",
       iconName: "compass",
       techHighlights: [
         "Khoan cọc nhồi đường kính lớn D1200 - D2000mm ngàm sâu trong tầng đá gốc lòng sông bằng dung dịch giữ thành Polymer/Bentonite",
@@ -115,7 +115,7 @@ export default function ServicesPageClient({ settings }: ServicesPageClientProps
       shortDesc: "Ứng dụng địa kỹ thuật chuyên sâu, khoan neo cáp dự ứng lực sâu, giằng khung dầm bê tông ô cờ và lưới chống đá rơi.",
       fullDesc:
         "Kinh nghiệm dày dặn trong công tác địa kỹ thuật và xử lý sạt trượt mái taluy xung yếu trên các cung đường đèo núi hiểm trở. Trung Hải ứng dụng các giải pháp gia cố kết cấu hiện đại, kết hợp neo cáp dự ứng lực sâu, khung giằng dầm bê tông ô cờ và hệ thống thoát nước ngầm triệt để, ngăn ngừa rủi ro sạt lở đá lăn đá rơi, bảo đảm huyết mạch giao thông thông suốt trong mùa mưa lũ.",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_VTS2047.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614236/trunghai_media/y8hujd6witvchvce00h4.jpg",
       iconName: "layers",
       techHighlights: [
         "Bạt mái cơ giật cấp giảm tải trọng trượt, phân tầng bậc cơ taluy và tạo hệ rãnh đỉnh đón lũ ngăn xói mòn bề mặt",
@@ -139,7 +139,7 @@ export default function ServicesPageClient({ settings }: ServicesPageClientProps
       shortDesc: "Đào đắp san nền khối lượng lớn, sản xuất lắp đặt cống hộp khẩu độ lớn và hạ ngầm hệ thống kỹ thuật.",
       fullDesc:
         "Cung cấp giải pháp tổng thể về thi công hạ tầng kỹ thuật các đại dự án giao thông, nút giao liên thông, khu đô thị và khu công nghiệp. Chúng tôi đảm nhận toàn diện từ đào đắp san nền hàng triệu mét khối, lắp đặt hệ thống thoát nước mưa - nước thải khẩu độ lớn, hào kỹ thuật ngầm đến thi công mặt đường nội bộ và trạm dịch vụ cao tốc theo tiến độ và chất lượng cam kết.",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_6389.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614238/trunghai_media/qpkllxep5dy9d2xrstl6.jpg",
       iconName: "wrench",
       techHighlights: [
         "San lấp mặt bằng quy mô lớn với trắc đạc công nghệ cao GPS / GNSS RTK kiểm soát cao độ và khối lượng đào đắp chính xác",
@@ -163,7 +163,7 @@ export default function ServicesPageClient({ settings }: ServicesPageClientProps
       shortDesc: "Gia công dầm bê tông, cống hộp, cấu kiện đúc sẵn và kết cấu thép phục vụ thi công cầu đường, cao tốc.",
       fullDesc:
         "Chủ động chuỗi cung ứng vật tư và cấu kiện bê tông đúc sẵn chất lượng cao phục vụ các công trình cầu đường, cao tốc và hầm xuyên núi. Sở hữu bãi đúc dầm quy chuẩn, xưởng gia công lồng thép tự động và xưởng cơ khí chế tạo phụ kiện xây lắp, Trung Hải luôn bảo đảm nguồn vật tư cấu kiện chuẩn kỹ thuật, tối ưu hóa tiến độ công trường.",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_6389.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614235/trunghai_media/bqkhwhteomfcckugasny.jpg",
       iconName: "building",
       techHighlights: [
         "Gia công chế tạo kết cấu bãi đúc dầm Super T, dầm I và ván khuôn thép định hình khẩu độ lớn",

@@ -187,7 +187,7 @@ export default function ServicesSection() {
       icon: Building2,
       title: "Xây Dựng Công Trình Đường Bộ",
       desc: "Thi công Cầu đường, Hầm đường bộ, Nền đường",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_3970.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1793586094/trunghai_media/h5dzptmdugp8k9dgpnug.jpg",
       bullets: [
         "Thi công phần thô & hoàn thiện",
         "Tầng hầm kỹ thuật phức tạp",
@@ -200,7 +200,7 @@ export default function ServicesSection() {
       icon: Factory,
       title: "Xây Dựng Công Trình Giao Thông",
       desc: "Công trình đường cao tốc & Hầm xuyên núi, Hầm chui ",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/h%C3%ACnh%2010.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1793261171/trunghai_media/hiyiakbiyecai4oocrn0.jpg",
       bullets: [
         "Đường cao tốc, quốc lộ, tỉnh lộ, đô thị",
         "Cầu cạn, cầu vượt sông, hầm xuyên núi",
@@ -213,7 +213,7 @@ export default function ServicesSection() {
       icon: Route,
       title: "Cung cấp thiết bị thi công & Vật tư",
       desc: "thiết bị thi công và cung cấp các vật tư mua sắm",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_VTS2047.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614236/trunghai_media/dleusxg61piznppfwnet.jpg",
       bullets: [
         "Cung cấp thiết bị thi công chuyên dụng",
         "Vật tư xây dựng chất lượng cao",
@@ -226,7 +226,7 @@ export default function ServicesSection() {
       icon: Hammer,
       title: "Kết Cấu Thép & Kiến Trúc",
       desc: "Gia công kết cấu dầm, cột, cống hộp, dựng cột bê tông thép",
-      image: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_6389.jpg",
+      image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614235/trunghai_media/bqkhwhteomfcckugasny.jpg",
       bullets: [
         "Gia công kết cấu bãi đúc dầm",
         "Sản xuất cống hộp",

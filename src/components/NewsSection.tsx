@@ -77,7 +77,7 @@ export default function NewsSection({ initialNews }: NewsSectionProps) {
               <div>
                 <div className="relative h-44 sm:h-48 w-full overflow-hidden bg-slate-100">
                   <Image
-                    src={post.thumbnail || "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80"}
+                    src={post.thumbnail || "https://res.cloudinary.com/syjvx1ly/image/upload/v1793344107/trunghai_media/i1nush2phimefdznh6dr.jpg"}
                     alt={post.title}
                     fill
                     className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"

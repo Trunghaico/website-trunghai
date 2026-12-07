@@ -1202,7 +1202,7 @@ export default function AdminPage() {
                             year: "2026",
                             value: "",
                             scale: "",
-                            thumbnail: "https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=1200&q=80",
+                            thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1794459625/trunghai_media/vq1m47aej1q7ubsfcszk.jpg",
                             gallery: [],
                             description: "",
                             highlights: ["An toàn tuyệt đối 100%", "Tiến độ thi công đúng hạn"],
@@ -1227,7 +1227,7 @@ export default function AdminPage() {
                             summary: "",
                             content: "",
                             author: "Ban Biên Tập",
-                            thumbnail: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80",
+                            thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1793344107/trunghai_media/i1nush2phimefdznh6dr.jpg",
                             featured: true,
                           });
                           setIsAutoSlug(true);
@@ -1455,7 +1455,7 @@ export default function AdminPage() {
                               year: "2026",
                               value: "",
                               scale: "",
-                              thumbnail: "https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=1200&q=80",
+                              thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1794459625/trunghai_media/vq1m47aej1q7ubsfcszk.jpg",
                               gallery: [],
                               description: "",
                               highlights: ["An toàn tuyệt đối 100%", "Tiến độ thi công đúng hạn"],
@@ -1747,7 +1747,7 @@ export default function AdminPage() {
                               summary: "",
                               content: "",
                               author: "Ban Biên Tập",
-                              thumbnail: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80",
+                              thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1793344107/trunghai_media/i1nush2phimefdznh6dr.jpg",
                               featured: true,
                               published: true,
                             });

@@ -115,7 +115,7 @@ export const initialHeroSlides: HeroSlide[] = [
     title: "DỰ ÁN HẦM ĐƯỜNG BỘ QUA ĐÈO CẢ",
     subtitle: "Kỳ tích chinh phục đèo hiểm trở bậc nhất duyên hải miền Trung nối liền Phú Yên và Khánh Hòa",
     tag: "ĐẠI CÔNG TRÌNH QUỐC GIA",
-    image: "https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=2000&q=80",
+    image: "https://res.cloudinary.com/syjvx1ly/image/upload/v1794459625/trunghai_media/vq1m47aej1q7ubsfcszk.jpg",
     stats: { label: "Chiều dài hầm", value: "4.125 m" },
   },
   {
@@ -156,9 +156,9 @@ export const initialProjects: Project[] = [
     year: "2013 - 2017",
     value: "11.378 Tỷ VNĐ",
     scale: "2 ống hầm song song, mỗi ống rộng 9.75m, hầm Đèo Cả dài 4.125m, hầm Cổ Mã dài 500m",
-    thumbnail: "https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=1200&q=80",
+    thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1794459625/trunghai_media/vq1m47aej1q7ubsfcszk.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=1200&q=80",
+      "https://res.cloudinary.com/syjvx1ly/image/upload/v1794459625/trunghai_media/vq1m47aej1q7ubsfcszk.jpg",
       "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80",
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
     ],
@@ -255,9 +255,9 @@ export const initialProjects: Project[] = [
     year: "2018 - 2021",
     value: "950 Tỷ VNĐ",
     scale: "Cầu dầm Super T bê tông cốt thép dự ứng lực, nhịp đúc hẫng cân bằng",
-    thumbnail: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_3970.jpg",
+    thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1792656008/trunghai_media/jpxoblpayxzoqcipliar.jpg",
     gallery: [
-      "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_3970.jpg",
+      "https://res.cloudinary.com/syjvx1ly/image/upload/v1792656008/trunghai_media/jpxoblpayxzoqcipliar.jpg",
     ],
     description:
       "Thi công hệ thống cầu cạn và các nhánh nút giao liên thông, kết nối các tuyến cao tốc huyết mạch với các khu kinh tế ven biển.",
@@ -278,9 +278,9 @@ export const initialProjects: Project[] = [
     year: "2020 - 2023",
     value: "420 Tỷ VNĐ",
     scale: "Hệ thống neo cáp dự ứng lực, lưới thép cường độ cao, tường chắn bê tông",
-    thumbnail: "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_VTS2047.jpg",
+    thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614236/trunghai_media/y8hujd6witvchvce00h4.jpg",
     gallery: [
-      "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_VTS2047.jpg",
+      "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614236/trunghai_media/y8hujd6witvchvce00h4.jpg",
     ],
     description:
       "Ứng dụng công nghệ khoan neo trong đá, phun vữa gia cố và lưới chắn đá rơi để bảo vệ tuyệt đối an toàn cho các cung đường đèo hiểm trở vào mùa mưa bão.",
@@ -304,7 +304,7 @@ export const initialProjects: Project[] = [
     thumbnail: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
-      "https://6adae65b086c9bf0741038e3.imgix.net/sandbox/_MG_6389.jpg",
+      "https://res.cloudinary.com/syjvx1ly/image/upload/v1796614235/trunghai_media/bqkhwhteomfcckugasny.jpg",
     ],
     description:
       "Công trình cầu vượt sông kết hợp tuyến tránh đô thị nhằm giải tỏa ùn tắc giao thông cửa ngõ, kết nối các khu công nghiệp trọng điểm với hệ thống cảng cạn quốc tế.",
@@ -380,7 +380,7 @@ export const initialNews: NewsPost[] = [
       "Để đáp ứng yêu cầu khắt khe về kỹ thuật và tiến độ của các dự án giao thông trọng điểm quốc gia, Ban Lãnh đạo Công ty CP Xây dựng và Đầu tư Trung Hải đã quyết định đầu tư thêm hệ thống xe khoan hầm 2 cần tự hành, máy phun vẩy bê tông thế hệ mới nhập khẩu từ châu Âu. Việc này giúp tăng 30% tốc độ đào hầm đồng thời đảm bảo an toàn tuyệt đối cho người lao động tại gương hầm.",
     date: "15/09/2026",
     author: "Ban Biên Tập",
-    thumbnail: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80",
+    thumbnail: "https://res.cloudinary.com/syjvx1ly/image/upload/v1793344107/trunghai_media/i1nush2phimefdznh6dr.jpg",
     featured: true,
   },
   {
@@ -527,7 +527,7 @@ export const initialPartners: Partner[] = [
     id: "partner-4",
     name: "NAM LONG",
     website: "https://namlongvn.com",
-    logo: "https://images.unsplash.com/photo-1541888946425-d0fbb1861564?auto=format&fit=crop&w=300&q=80",
+    logo: "https://res.cloudinary.com/syjvx1ly/image/upload/v1794459625/trunghai_media/vq1m47aej1q7ubsfcszk.jpg",
     orderIndex: 3,
     active: true,
   },
