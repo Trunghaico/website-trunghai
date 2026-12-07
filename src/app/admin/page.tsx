@@ -58,6 +58,7 @@ import { Project, NewsPost, JobPosting, CompanySettings, HeroSlide, Partner, Clo
 import { compressImageClientSide, uploadImageDirectly } from "@/lib/imageCompress";
 import AdminHeaderEditor from "@/components/admin/AdminHeaderEditor";
 import AdminFooterEditor from "@/components/admin/AdminFooterEditor";
+import AdminAboutEditor from "@/components/admin/AdminAboutEditor";
 import AdminCloudinaryStorage from "@/components/admin/AdminCloudinaryStorage";
 
 // Dynamic import for TinyMCE editor to ensure client-side rendering
@@ -119,6 +120,7 @@ export default function AdminPage() {
     | "dashboard"
     | "header"
     | "footer"
+    | "about"
     | "projects"
     | "news"
     | "slides"
@@ -134,6 +136,7 @@ export default function AdminPage() {
   const [isSavingContact, setIsSavingContact] = useState(false);
   const [isSavingHeader, setIsSavingHeader] = useState(false);
   const [isSavingFooter, setIsSavingFooter] = useState(false);
+  const [isSavingAbout, setIsSavingAbout] = useState(false);
 
   const [projects, setProjects] = useState<Project[]>([]);
   const [news, setNews] = useState<NewsPost[]>([]);
@@ -824,10 +827,14 @@ export default function AdminPage() {
     }
   };
 
-  // Header Save Action
-  const handleSaveHeader = async (updated: Partial<CompanySettings>) => {
+  const savePartialSettings = async (
+    updated: Partial<CompanySettings>,
+    setSaving: (loading: boolean) => void,
+    successMsg: string,
+    errorPrefix: string
+  ) => {
     if (!settings) return;
-    setIsSavingHeader(true);
+    setSaving(true);
     try {
       const merged = { ...settings, ...updated };
       const res = await fetch("/api/settings", {
@@ -837,44 +844,45 @@ export default function AdminPage() {
       });
       if (res.ok) {
         setSettings(merged);
-        showNotice("Đã lưu cấu hình Header thành công!");
+        showNotice(successMsg);
         loadData();
       } else {
         const data = await res.json();
-        showNotice(data.error || "Lỗi khi lưu cấu hình Header", "error");
+        showNotice(data.error || errorPrefix, "error");
       }
     } catch (err: any) {
-      showNotice(err.message || "Lỗi khi lưu cấu hình Header", "error");
+      showNotice(err.message || errorPrefix, "error");
     } finally {
-      setIsSavingHeader(false);
+      setSaving(false);
     }
   };
 
+  // Header Save Action
+  const handleSaveHeader = (updated: Partial<CompanySettings>) =>
+    savePartialSettings(
+      updated,
+      setIsSavingHeader,
+      "Đã lưu cấu hình Header thành công!",
+      "Lỗi khi lưu cấu hình Header"
+    );
+
   // Footer Save Action
-  const handleSaveFooter = async (updated: Partial<CompanySettings>) => {
-    if (!settings) return;
-    setIsSavingFooter(true);
-    try {
-      const merged = { ...settings, ...updated };
-      const res = await fetch("/api/settings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(merged),
-      });
-      if (res.ok) {
-        setSettings(merged);
-        showNotice("Đã lưu cấu hình Footer thành công!");
-        loadData();
-      } else {
-        const data = await res.json();
-        showNotice(data.error || "Lỗi khi lưu cấu hình Footer", "error");
-      }
-    } catch (err: any) {
-      showNotice(err.message || "Lỗi khi lưu cấu hình Footer", "error");
-    } finally {
-      setIsSavingFooter(false);
-    }
-  };
+  const handleSaveFooter = (updated: Partial<CompanySettings>) =>
+    savePartialSettings(
+      updated,
+      setIsSavingFooter,
+      "Đã lưu cấu hình Footer thành công!",
+      "Lỗi khi lưu cấu hình Footer"
+    );
+
+  // About Menu & Org Chart Save Action
+  const handleSaveAbout = (updated: Partial<CompanySettings>) =>
+    savePartialSettings(
+      updated,
+      setIsSavingAbout,
+      "Đã lưu cấu hình Giới thiệu & Sơ đồ tổ chức thành công!",
+      "Lỗi khi lưu cấu hình Giới thiệu"
+    );
 
   // Upload Single Image for Header/Footer
   const handleUploadSingleImage = async (file: File): Promise<string | null> => {
@@ -922,6 +930,7 @@ export default function AdminPage() {
     { id: "dashboard" as const, label: "Tổng quan", icon: LayoutDashboard, count: null },
     { id: "header" as const, label: "Header", icon: PanelTop, count: null },
     { id: "footer" as const, label: "Footer", icon: PanelBottom, count: null },
+    { id: "about" as const, label: "Giới thiệu", icon: Building2, count: null },
     { id: "projects" as const, label: "Công trình", icon: FolderKanban, count: projects.length },
     { id: "news" as const, label: "Tin tức", icon: Newspaper, count: news.length },
     { id: "slides" as const, label: "Slides", icon: Sliders, count: slides.length },
@@ -1322,6 +1331,14 @@ export default function AdminPage() {
                       >
                         <PanelBottom className="w-3.5 h-3.5 text-[#3e4095]" />
                         <span>Sửa Footer (Bản đồ)</span>
+                      </button>
+
+                      <button
+                        onClick={() => setActiveTab("about")}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] bg-white hover:bg-slate-50 border border-slate-200 text-[#3e4095] text-xs font-semibold transition-colors"
+                      >
+                        <Building2 className="w-3.5 h-3.5 text-[#3e4095]" />
+                        <span>Sửa Giới thiệu</span>
                       </button>
                     </div>
                   </div>
@@ -3439,6 +3456,16 @@ export default function AdminPage() {
                   settings={settings}
                   onSave={handleSaveFooter}
                   isSaving={isSavingFooter}
+                />
+              )}
+
+              {/* TAB: ABOUT / MENU GIỚI THIỆU */}
+              {activeTab === "about" && settings && (
+                <AdminAboutEditor
+                  key={`${settings.headerNavItemsJson || ""}-${settings.aboutSubTabsJson || ""}-${settings.orgChartJson || ""}-${settings.managementModelJson || ""}`}
+                  settings={settings}
+                  onSave={handleSaveAbout}
+                  isSaving={isSavingAbout}
                 />
               )}
 

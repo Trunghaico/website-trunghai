@@ -9,16 +9,18 @@ export interface NavItem {
   children?: NavSubItem[];
 }
 
+export const DEFAULT_ABOUT_CHILDREN: NavSubItem[] = [
+  { name: "Tổng quan doanh nghiệp", href: "/gioi-thieu" },
+  { name: "Sơ đồ tổ chức", href: "/so-do-to-chuc" },
+  { name: "Lĩnh vực hoạt động", href: "/linh-vuc-hoat-dong" },
+];
+
 export const DEFAULT_NAV_LINKS: NavItem[] = [
   { name: "Trang chủ", href: "/" },
   {
     name: "Giới thiệu",
     href: "/gioi-thieu",
-    children: [
-      { name: "Tổng quan doanh nghiệp", href: "/gioi-thieu" },
-      { name: "Sơ đồ tổ chức", href: "/so-do-to-chuc" },
-      { name: "Lĩnh vực hoạt động", href: "/linh-vuc-hoat-dong" },
-    ],
+    children: DEFAULT_ABOUT_CHILDREN,
   },
   { name: "Công trình", href: "/cong-trinh" },
   { name: "Tin tức", href: "/tin-tuc" },
@@ -28,10 +30,12 @@ export const DEFAULT_NAV_LINKS: NavItem[] = [
 
 /**
  * Parse header navigation JSON from settings and ensure legacy default "Giới thiệu"
- * dropdowns (containing only Tổng quan & Lĩnh vực hoạt động) automatically include
- * the new "Sơ đồ tổ chức" route.
+ * dropdowns (before Admin explicitly saves custom menus) include "/so-do-to-chuc".
  */
-export function parseHeaderNavItems(navItemsJson?: string): NavItem[] {
+export function parseHeaderNavItems(
+  navItemsJson?: string,
+  aboutMenuCustomized?: boolean | string
+): NavItem[] {
   if (!navItemsJson) {
     return DEFAULT_NAV_LINKS;
   }
@@ -40,6 +44,11 @@ export function parseHeaderNavItems(navItemsJson?: string): NavItem[] {
     const parsed = JSON.parse(navItemsJson);
     if (!Array.isArray(parsed) || parsed.length === 0) {
       return DEFAULT_NAV_LINKS;
+    }
+
+    const isCustomized = aboutMenuCustomized === true || aboutMenuCustomized === "true";
+    if (isCustomized) {
+      return parsed;
     }
 
     const hasOrgChart = parsed.some(
@@ -75,3 +84,8 @@ export function parseHeaderNavItems(navItemsJson?: string): NavItem[] {
   }
 }
 
+export function findAboutNavIndex(navItems: NavItem[]): number {
+  const byHref = navItems.findIndex((item) => item.href === "/gioi-thieu");
+  if (byHref >= 0) return byHref;
+  return navItems.findIndex((item) => item.name.toLowerCase().includes("giới thiệu"));
+}

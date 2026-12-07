@@ -49,7 +49,7 @@ export default function AdminHeaderEditor({
   });
 
   const [navItems, setNavItems] = useState<NavItem[]>(() =>
-    parseHeaderNavItems(settings.headerNavItemsJson)
+    parseHeaderNavItems(settings.headerNavItemsJson, settings.aboutMenuCustomized)
   );
 
   const [activeSubmenuIndex, setActiveSubmenuIndex] = useState<number | null>(null);
@@ -67,7 +67,7 @@ export default function AdminHeaderEditor({
     });
 
     if (settings.headerNavItemsJson) {
-      setNavItems(parseHeaderNavItems(settings.headerNavItemsJson));
+      setNavItems(parseHeaderNavItems(settings.headerNavItemsJson, settings.aboutMenuCustomized));
     }
   }, [settings]);
 
@@ -140,6 +140,7 @@ export default function AdminHeaderEditor({
     await onSave({
       ...form,
       headerNavItemsJson: JSON.stringify(navItems),
+      aboutMenuCustomized: true,
     });
   };
 

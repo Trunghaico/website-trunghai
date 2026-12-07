@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Home, ChevronRight, Network, Building2, ListTree, LayoutGrid } from "lucide-react";
 import { CompanySettings } from "@/types";
 import {
-  orgChartData,
-  managementModelData,
+  OrgChartData,
+  ManagementModelData,
   SubsidiaryCompany,
+  parseAboutSubTabs,
+  parseOrgChartData,
+  parseManagementModelData,
 } from "@/data/orgChartData";
 
 interface OrgChartPageClientProps {
@@ -45,9 +48,6 @@ function ArrowHead({
     </svg>
   );
 }
-
-const DEPT_CENTERS = ["8.3333%", "25%", "41.6667%", "58.3333%", "75%", "91.6667%"];
-const SUBSIDIARY_CENTERS = ["16.6667%", "50%", "83.3333%"];
 
 function SubsidiaryLogo({ id, label }: { id: SubsidiaryCompany["id"]; label: string }) {
   if (id === "phu-minh") {
@@ -102,10 +102,29 @@ function SubsidiaryLogo({ id, label }: { id: SubsidiaryCompany["id"]; label: str
   );
 }
 
-function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName: string }) {
+function OrgChartCanvas({
+  logoUrl,
+  companyName,
+  data,
+}: {
+  logoUrl: string;
+  companyName: string;
+  data: OrgChartData;
+}) {
+  const deptCount = Math.max(1, data.departments.length);
+  const deptCenters = data.departments.map(
+    (_, idx) => `${(((idx + 0.5) / deptCount) * 100).toFixed(4)}%`
+  );
+  const dropPositions =
+    deptCount === 6
+      ? ["16.6667%", "41.6667%", "83.3333%"]
+      : deptCount === 1
+      ? ["50%"]
+      : ["25%", "50%", "75%"];
+
   return (
     <div className="bg-white rounded-[4px] border border-slate-200 shadow-sm p-5 sm:p-7 xl:p-9">
-      {/* Top Bar: Logo + Company Name + Badges (Left) & Legend (Right) */}
+      {/* Top Bar: Logo + Company Name + Badge (Left) & Legend (Right) */}
       <div className="flex items-start justify-between gap-6 mb-4">
         <div className="space-y-2.5">
           <div className="flex items-center gap-2.5">
@@ -113,13 +132,13 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
               <Image src={logoUrl} alt={companyName} fill className="object-contain" />
             </div>
             <span className="text-xs sm:text-[13px] font-bold text-slate-600 uppercase tracking-wide">
-              {orgChartData.companyName}
+              {data.companyName}
             </span>
           </div>
 
           <div className="flex flex-col items-start">
             <div className="bg-[#0e1b44] text-white font-black text-sm sm:text-[15px] uppercase tracking-wide px-4 py-1.5 rounded-[3px] shadow-md">
-              {orgChartData.title}
+              {data.title}
             </div>
           </div>
         </div>
@@ -171,12 +190,10 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
       <div className="flex justify-center">
         <div className="w-[290px] rounded-md overflow-hidden shadow-md border border-[#143b8c] transition-transform duration-200 hover:-translate-y-0.5">
           <div className="bg-[#ef2b38] text-white text-center px-4 py-2 font-extrabold text-[13px] uppercase leading-tight tracking-wide">
-            CHỦ TỊCH HĐQT TRUNG HẢI
-            <br />
-            GROUP
+            {data.chairman.title}
           </div>
           <div className="bg-[#12439c] text-[#fde047] text-center px-4 py-2.5 font-extrabold text-lg tracking-tight">
-            {orgChartData.chairman.name}
+            {data.chairman.name}
           </div>
         </div>
       </div>
@@ -210,16 +227,16 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
         </div>
       </div>
 
-      {/* LEVEL 2: VĂN PHÒNG HĐQT | PHÓ CHỦ TỊCH HĐQT | BAN KIỂM SOÁT NỘI BỘ */}
+      {/* LEVEL 2: VĂN PHÒNG HĐQT (22%) | PHÓ CHỦ TỊCH HĐQT (48%) | BAN KIỂM SOÁT NỘI BỘ (22%) */}
       <div className="flex items-center w-full">
         <div className="w-[22%]">
           <div className="rounded-md overflow-hidden border border-[#22d3ee] bg-[#f0fdff] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
             <div className="bg-[#0ec5ea] text-white text-center font-extrabold text-xs uppercase py-2 px-3 tracking-wide">
-              {orgChartData.boardOffice.title}
+              {data.boardOffice.title}
             </div>
-            <div className="py-3 px-3 text-center">
-              {orgChartData.boardOffice.members.map((m) => (
-                <div key={m.name}>
+            <div className="py-3 px-3 text-center space-y-1.5">
+              {data.boardOffice.members.map((m, i) => (
+                <div key={`${m.name}-${i}`}>
                   <div className="text-[13px] font-bold text-slate-900 leading-snug">{m.name}</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">{m.role}</div>
                 </div>
@@ -233,11 +250,16 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
         <div className="w-[48%]">
           <div className="rounded-md overflow-hidden border border-[#fca5a5] bg-[#fff0f1] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
             <div className="bg-[#ef2b38] text-white text-center font-extrabold text-xs uppercase py-2 px-4 tracking-wide">
-              {orgChartData.viceChairmen.title}
+              {data.viceChairmen.title}
             </div>
-            <div className="grid grid-cols-2 divide-x divide-rose-200 py-3 px-2">
-              {orgChartData.viceChairmen.members.map((m) => (
-                <div key={m.name} className="px-3 text-center">
+            <div
+              className="grid divide-x divide-rose-200 py-3 px-2"
+              style={{
+                gridTemplateColumns: `repeat(${Math.max(1, data.viceChairmen.members.length)}, minmax(0, 1fr))`,
+              }}
+            >
+              {data.viceChairmen.members.map((m, i) => (
+                <div key={`${m.name}-${i}`} className="px-3 text-center">
                   <div className="text-[13px] font-bold text-slate-900 leading-snug">{m.name}</div>
                   <div className="text-[11px] text-slate-600 mt-1 leading-snug">{m.role}</div>
                 </div>
@@ -253,11 +275,11 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
         <div className="w-[22%]">
           <div className="rounded-md overflow-hidden border border-[#22d3ee] bg-[#f0fdff] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
             <div className="bg-[#0ec5ea] text-white text-center font-extrabold text-xs uppercase py-2 px-3 tracking-wide">
-              {orgChartData.supervisoryBoard.title}
+              {data.supervisoryBoard.title}
             </div>
-            <div className="py-3 px-3 text-center">
-              {orgChartData.supervisoryBoard.members.map((m) => (
-                <div key={m.name}>
+            <div className="py-3 px-3 text-center space-y-1.5">
+              {data.supervisoryBoard.members.map((m, i) => (
+                <div key={`${m.name}-${i}`}>
                   <div className="text-[13px] font-bold text-slate-900 leading-snug">{m.name}</div>
                   <div className="text-[11px] text-slate-500 mt-0.5">{m.role}</div>
                 </div>
@@ -306,10 +328,10 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
           <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-10 w-[245px]">
             <div className="bg-[#28b7f5] border border-[#0284c7] rounded-md shadow-md py-2 px-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
               <div className="text-[11px] font-bold text-white uppercase tracking-wider">
-                {orgChartData.generalDirector.title}
+                {data.generalDirector.title}
               </div>
               <div className="text-[15px] font-extrabold text-slate-900 mt-0.5">
-                {orgChartData.generalDirector.name}
+                {data.generalDirector.name}
               </div>
             </div>
           </div>
@@ -324,22 +346,24 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
           <div className="flex justify-center">
             <div className="w-[310px] bg-[#7dd3fc] border border-[#0284c7] rounded-md shadow-sm py-2.5 px-4 text-center transition-transform duration-200 hover:-translate-y-0.5">
               <div className="text-xs font-extrabold text-slate-900 uppercase tracking-wide">
-                {orgChartData.deputyGeneralDirectors.title}
+                {data.deputyGeneralDirectors.title}
               </div>
               <div className="text-[13px] font-bold text-slate-800 mt-0.5">
-                {orgChartData.deputyGeneralDirectors.names}
+                {data.deputyGeneralDirectors.names}
               </div>
             </div>
           </div>
 
           <div className="relative h-8 w-full" aria-hidden="true">
             <div className="absolute left-1/2 -translate-x-1/2 top-0 h-[14px] w-[2px] bg-slate-900" />
-            <div
-              className="absolute top-[14px] h-[2px] bg-slate-900"
-              style={{ left: DEPT_CENTERS[0], right: DEPT_CENTERS[0] }}
-            />
-            {DEPT_CENTERS.map((pos) => (
-              <div key={pos}>
+            {deptCount > 1 && (
+              <div
+                className="absolute top-[14px] h-[2px] bg-slate-900"
+                style={{ left: deptCenters[0], right: deptCenters[0] }}
+              />
+            )}
+            {deptCenters.map((pos, idx) => (
+              <div key={`${pos}-${idx}`}>
                 <div
                   className="absolute -translate-x-1/2 top-[14px] bottom-1 w-[2px] bg-slate-900"
                   style={{ left: pos }}
@@ -351,17 +375,21 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
             ))}
           </div>
 
-          {/* 6 BAN CHỨC NĂNG */}
+          {/* BAN CHỨC NĂNG */}
           <div className="flex items-stretch w-full">
-            {orgChartData.departments.map((dept) => (
-              <div key={dept.id} className="w-1/6 px-1.5 flex">
+            {data.departments.map((dept) => (
+              <div
+                key={dept.id}
+                style={{ width: `${100 / deptCount}%` }}
+                className="px-1.5 flex"
+              >
                 <div className="w-full rounded-md border border-[#facc15] bg-[#fffef8] shadow-sm overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-amber-400">
                   <div className="bg-[#fcd34d] py-2 px-2 text-center font-extrabold text-[11px] text-slate-900 uppercase leading-tight border-b border-amber-400/50 min-h-[40px] flex items-center justify-center">
                     {dept.name}
                   </div>
                   <div className="p-2.5 flex-1 flex flex-col justify-center space-y-2 text-center">
-                    {dept.members.map((member) => (
-                      <div key={`${dept.id}-${member.name}`}>
+                    {dept.members.map((member, mIdx) => (
+                      <div key={`${dept.id}-${member.name}-${mIdx}`}>
                         <div className="text-[12px] font-bold text-slate-900 leading-tight">
                           {member.name}
                         </div>
@@ -377,23 +405,25 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
           </div>
 
           <div className="relative h-4 w-full" aria-hidden="true">
-            {DEPT_CENTERS.map((pos) => (
+            {deptCenters.map((pos, idx) => (
               <div
-                key={`stub-${pos}`}
+                key={`stub-${pos}-${idx}`}
                 className="absolute -translate-x-1/2 top-0 bottom-0 border-l-[2px] border-dotted border-slate-900"
                 style={{ left: pos }}
               />
             ))}
-            <div
-              className="absolute bottom-0 border-t-[2px] border-dotted border-slate-900"
-              style={{ left: DEPT_CENTERS[0], right: DEPT_CENTERS[0] }}
-            />
+            {deptCount > 1 && (
+              <div
+                className="absolute bottom-0 border-t-[2px] border-dotted border-slate-900"
+                style={{ left: deptCenters[0], right: deptCenters[0] }}
+              />
+            )}
           </div>
         </div>
 
         <div className="relative h-8 w-full px-3 xl:px-4" aria-hidden="true">
           <div className="relative w-full h-full">
-            {["16.6667%", "41.6667%", "83.3333%"].map((pos) => (
+            {dropPositions.map((pos) => (
               <div key={`drop-${pos}`}>
                 <div
                   className="absolute -translate-x-1/2 top-0 bottom-1 border-l-[2px] border-dotted border-slate-900"
@@ -417,7 +447,7 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
           </div>
 
           <div className="bg-[#fde047] border-[1.6px] border-slate-900 rounded-md px-8 py-3 shadow-sm text-center font-extrabold text-xs sm:text-sm text-slate-900 uppercase tracking-wide shrink-0 transition-transform duration-200 hover:-translate-y-0.5">
-            {orgChartData.memberUnitsTitle}
+            {data.memberUnitsTitle}
           </div>
 
           <div
@@ -433,7 +463,7 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
   );
 }
 
-function MobileOrgHierarchy() {
+function MobileOrgHierarchy({ data }: { data: OrgChartData }) {
   return (
     <div className="space-y-5">
       <div className="bg-white border border-slate-200 rounded-[4px] p-3.5 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-700">
@@ -453,21 +483,21 @@ function MobileOrgHierarchy() {
 
       <div className="rounded-md overflow-hidden shadow-md border border-[#143b8c] max-w-md mx-auto">
         <div className="bg-[#ef2b38] text-white text-center px-4 py-2 font-extrabold text-xs uppercase tracking-wide">
-          {orgChartData.chairman.title}
+          {data.chairman.title}
         </div>
         <div className="bg-[#12439c] text-[#fde047] text-center px-4 py-3 font-extrabold text-lg">
-          {orgChartData.chairman.name}
+          {data.chairman.name}
         </div>
       </div>
 
       <div className="space-y-3">
         <div className="rounded-md overflow-hidden border border-[#fca5a5] bg-[#fff0f1] shadow-sm">
           <div className="bg-[#ef2b38] text-white text-center font-extrabold text-xs uppercase py-2 px-4">
-            {orgChartData.viceChairmen.title}
+            {data.viceChairmen.title}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-rose-200">
-            {orgChartData.viceChairmen.members.map((m) => (
-              <div key={m.name} className="p-3 text-center">
+            {data.viceChairmen.members.map((m, i) => (
+              <div key={`${m.name}-${i}`} className="p-3 text-center">
                 <div className="text-sm font-bold text-slate-900">{m.name}</div>
                 <div className="text-xs text-slate-600 mt-0.5">{m.role}</div>
               </div>
@@ -478,11 +508,11 @@ function MobileOrgHierarchy() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-md overflow-hidden border border-[#22d3ee] bg-[#f0fdff] shadow-sm">
             <div className="bg-[#0ec5ea] text-white text-center font-extrabold text-xs uppercase py-2 px-3">
-              {orgChartData.boardOffice.title}
+              {data.boardOffice.title}
             </div>
-            <div className="p-3 text-center">
-              {orgChartData.boardOffice.members.map((m) => (
-                <div key={m.name}>
+            <div className="p-3 text-center space-y-1.5">
+              {data.boardOffice.members.map((m, i) => (
+                <div key={`${m.name}-${i}`}>
                   <div className="text-sm font-bold text-slate-900">{m.name}</div>
                   <div className="text-xs text-slate-500 mt-0.5">{m.role}</div>
                 </div>
@@ -492,11 +522,11 @@ function MobileOrgHierarchy() {
 
           <div className="rounded-md overflow-hidden border border-[#22d3ee] bg-[#f0fdff] shadow-sm">
             <div className="bg-[#0ec5ea] text-white text-center font-extrabold text-xs uppercase py-2 px-3">
-              {orgChartData.supervisoryBoard.title}
+              {data.supervisoryBoard.title}
             </div>
-            <div className="p-3 text-center">
-              {orgChartData.supervisoryBoard.members.map((m) => (
-                <div key={m.name}>
+            <div className="p-3 text-center space-y-1.5">
+              {data.supervisoryBoard.members.map((m, i) => (
+                <div key={`${m.name}-${i}`}>
                   <div className="text-sm font-bold text-slate-900">{m.name}</div>
                   <div className="text-xs text-slate-500 mt-0.5">{m.role}</div>
                 </div>
@@ -509,24 +539,24 @@ function MobileOrgHierarchy() {
       <div className="border-2 border-slate-800 rounded-xl p-4 bg-white space-y-3">
         <div className="bg-[#28b7f5] border border-[#0284c7] rounded-md shadow py-2.5 px-4 text-center">
           <div className="text-[11px] font-bold text-white uppercase tracking-wider">
-            {orgChartData.generalDirector.title}
+            {data.generalDirector.title}
           </div>
           <div className="text-base font-extrabold text-slate-900 mt-0.5">
-            {orgChartData.generalDirector.name}
+            {data.generalDirector.name}
           </div>
         </div>
 
         <div className="bg-[#7dd3fc] border border-[#0284c7] rounded-md shadow-sm py-2.5 px-4 text-center">
           <div className="text-xs font-extrabold text-slate-900 uppercase">
-            {orgChartData.deputyGeneralDirectors.title}
+            {data.deputyGeneralDirectors.title}
           </div>
           <div className="text-sm font-bold text-slate-800 mt-0.5">
-            {orgChartData.deputyGeneralDirectors.names}
+            {data.deputyGeneralDirectors.names}
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          {orgChartData.departments.map((dept) => (
+          {data.departments.map((dept) => (
             <div
               key={dept.id}
               className="rounded-md border border-[#facc15] bg-[#fffef8] shadow-sm overflow-hidden"
@@ -535,8 +565,8 @@ function MobileOrgHierarchy() {
                 {dept.name}
               </div>
               <div className="p-3 space-y-2 text-center">
-                {dept.members.map((member) => (
-                  <div key={`${dept.id}-${member.name}`}>
+                {dept.members.map((member, mIdx) => (
+                  <div key={`${dept.id}-${member.name}-${mIdx}`}>
                     <div className="text-sm font-bold text-slate-900">{member.name}</div>
                     <div className="text-xs text-slate-500">{member.role}</div>
                   </div>
@@ -548,7 +578,7 @@ function MobileOrgHierarchy() {
       </div>
 
       <div className="bg-[#fde047] border-[1.6px] border-slate-900 rounded-md px-5 py-3 shadow-sm text-center font-extrabold text-xs sm:text-sm text-slate-900 uppercase tracking-wide">
-        {orgChartData.memberUnitsTitle}
+        {data.memberUnitsTitle}
       </div>
     </div>
   );
@@ -557,10 +587,17 @@ function MobileOrgHierarchy() {
 function ManagementModelCanvas({
   logoUrl,
   companyName,
+  modelData,
 }: {
   logoUrl: string;
   companyName: string;
+  modelData: ManagementModelData;
 }) {
+  const subCount = Math.max(1, modelData.subsidiaries.length);
+  const subCenters = modelData.subsidiaries.map(
+    (_, idx) => `${(((idx + 0.5) / subCount) * 100).toFixed(4)}%`
+  );
+
   return (
     <div className="bg-white rounded-[4px] border border-slate-200 shadow-sm p-6 sm:p-10 lg:p-12 relative overflow-hidden">
       {/* Subtle Background Watermark Logo */}
@@ -582,38 +619,44 @@ function ManagementModelCanvas({
             </div>
             <div className="text-left">
               <h2 className="text-lg sm:text-2xl font-black text-[#141e46] tracking-wide uppercase leading-tight">
-                {managementModelData.parentGroup.name}
+                {modelData.parentGroup.name}
               </h2>
               <p className="text-xs sm:text-[15px] font-medium text-[#dc2626] mt-0.5">
-                {managementModelData.parentGroup.leader}
+                {modelData.parentGroup.leader}
               </p>
             </div>
           </div>
         </div>
 
-        {/* DESKTOP TREE CONNECTOR (3 equal columns -> 16.6667%, 50%, 83.3333%) */}
+        {/* DESKTOP TREE CONNECTOR */}
         <div className="hidden lg:block relative h-16 w-full" aria-hidden="true">
-          <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-1.5 w-[2px] bg-[#1a224d]" />
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-0">
-            <ArrowHead direction="down" color="#1a224d" />
-          </div>
-
-          <div
-            className="absolute top-[28px] h-[2px] bg-[#1a224d]"
-            style={{ left: SUBSIDIARY_CENTERS[0], right: SUBSIDIARY_CENTERS[0] }}
-          />
-
-          {[SUBSIDIARY_CENTERS[0], SUBSIDIARY_CENTERS[2]].map((pos) => (
-            <div key={`sub-arrow-${pos}`}>
-              <div
-                className="absolute -translate-x-1/2 top-[28px] bottom-1.5 w-[2px] bg-[#1a224d]"
-                style={{ left: pos }}
-              />
-              <div className="absolute -translate-x-1/2 bottom-0" style={{ left: pos }}>
+          {subCount === 1 ? (
+            <>
+              <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-1.5 w-[2px] bg-[#1a224d]" />
+              <div className="absolute left-1/2 -translate-x-1/2 bottom-0">
                 <ArrowHead direction="down" color="#1a224d" />
               </div>
-            </div>
-          ))}
+            </>
+          ) : (
+            <>
+              <div className="absolute left-1/2 -translate-x-1/2 top-0 h-[28px] w-[2px] bg-[#1a224d]" />
+              <div
+                className="absolute top-[28px] h-[2px] bg-[#1a224d]"
+                style={{ left: subCenters[0], right: subCenters[0] }}
+              />
+              {subCenters.map((pos, idx) => (
+                <div key={`sub-arrow-${pos}-${idx}`}>
+                  <div
+                    className="absolute -translate-x-1/2 top-[28px] bottom-1.5 w-[2px] bg-[#1a224d]"
+                    style={{ left: pos }}
+                  />
+                  <div className="absolute -translate-x-1/2 bottom-0" style={{ left: pos }}>
+                    <ArrowHead direction="down" color="#1a224d" />
+                  </div>
+                </div>
+              ))}
+            </>
+          )}
         </div>
 
         {/* MOBILE VERTICAL CONNECTOR */}
@@ -624,10 +667,22 @@ function ManagementModelCanvas({
           </div>
         </div>
 
-        {/* 3 SUBSIDIARY COMPANY CARDS */}
+        {/* SUBSIDIARY COMPANY CARDS */}
         <div className="flex flex-col lg:flex-row items-stretch w-full gap-4 lg:gap-0">
-          {managementModelData.subsidiaries.map((company) => (
-            <div key={company.id} className="w-full lg:w-1/3 lg:px-3 flex">
+          {modelData.subsidiaries.map((company, idx) => (
+            <div
+              key={`${company.id}-${idx}`}
+              style={{ width: undefined }}
+              className={`w-full lg:px-3 flex ${
+                subCount === 3
+                  ? "lg:w-1/3"
+                  : subCount === 2
+                  ? "lg:w-1/2"
+                  : subCount === 4
+                  ? "lg:w-1/4"
+                  : "lg:flex-1"
+              }`}
+            >
               <div className="w-full rounded-xl border-[1.8px] border-[#1a224d] bg-white/95 px-5 py-7 sm:px-7 sm:py-8 shadow-sm flex flex-col items-center text-center transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                 <SubsidiaryLogo id={company.id} label={company.logoLabel} />
 
@@ -636,8 +691,8 @@ function ManagementModelCanvas({
                 </h3>
 
                 <div className="mt-4 space-y-1.5 text-xs sm:text-[13.5px] text-slate-800">
-                  {company.leaders.map((leader) => (
-                    <div key={`${company.id}-${leader.name}`}>
+                  {company.leaders.map((leader, lIdx) => (
+                    <div key={`${company.id}-${leader.name}-${lIdx}`}>
                       <strong className="font-bold text-slate-900">{leader.name}</strong>
                       <span className="text-slate-600"> - {leader.role}</span>
                     </div>
@@ -660,8 +715,22 @@ function ManagementModelCanvas({
 export default function OrgChartPageClient({ settings }: OrgChartPageClientProps) {
   const [activeTab, setActiveTab] = useState<"org-chart" | "management-model">("org-chart");
   const [mobileMode, setMobileMode] = useState<"cards" | "diagram">("cards");
+
+  const subTabsConfig = useMemo(
+    () => parseAboutSubTabs(settings.aboutSubTabsJson),
+    [settings.aboutSubTabsJson]
+  );
+  const currentOrgChart = useMemo(
+    () => parseOrgChartData(settings.orgChartJson),
+    [settings.orgChartJson]
+  );
+  const currentModelData = useMemo(
+    () => parseManagementModelData(settings.managementModelJson),
+    [settings.managementModelJson]
+  );
+
   const logoUrl = settings.headerLogoUrl || "/logo.png";
-  const companyName = settings.name || orgChartData.companyName;
+  const companyName = settings.name || currentOrgChart.companyName;
 
   const isOrgChart = activeTab === "org-chart";
 
@@ -688,33 +757,29 @@ export default function OrgChartPageClient({ settings }: OrgChartPageClientProps
             </li>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             <li className="text-[#3e4095] font-semibold">
-              {isOrgChart ? "Sơ đồ tổ chức" : "Mô hình quản trị hệ thống"}
+              {isOrgChart ? subTabsConfig.orgChartTabLabel : subTabsConfig.managementModelTabLabel}
             </li>
           </ol>
         </nav>
 
-        {/* Page Title Header + 2 Tabs (Sơ đồ tổ chức | Mô hình quản trị hệ thống) */}
+        {/* Page Title Header + 2 Tabs */}
         <div className="pb-6 border-b border-slate-200 mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[3px] bg-blue-50 border border-blue-200/80 text-[#3e4095] text-xs font-bold uppercase tracking-wider mb-2.5">
               <Network className="w-3.5 h-3.5" />
-              <span>Bộ máy điều hành &amp; Quản trị</span>
+              <span>{subTabsConfig.badgeText}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">
-              {isOrgChart ? "SƠ ĐỒ TỔ CHỨC" : "MÔ HÌNH QUẢN TRỊ HỆ THỐNG"}
+              {isOrgChart ? subTabsConfig.orgChartHeading : subTabsConfig.managementModelHeading}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl">
               {isOrgChart ? (
                 <>
-                  Cơ cấu quản trị, điều hành và hệ thống các ban chuyên môn của{" "}
+                  {subTabsConfig.orgChartSubtitle}{" "}
                   <strong className="text-slate-800">{companyName}</strong>.
                 </>
               ) : (
-                <>
-                  Hệ thống quản trị liên kết giữa{" "}
-                  <strong className="text-slate-800">TRUNG HẢI GROUP</strong> và các công ty thành
-                  viên trực thuộc.
-                </>
+                subTabsConfig.managementModelSubtitle
               )}
             </p>
           </div>
@@ -731,7 +796,7 @@ export default function OrgChartPageClient({ settings }: OrgChartPageClientProps
               }`}
             >
               <Network className="w-3.5 h-3.5" />
-              <span>Sơ đồ tổ chức</span>
+              <span>{subTabsConfig.orgChartTabLabel}</span>
             </button>
             <button
               type="button"
@@ -743,7 +808,7 @@ export default function OrgChartPageClient({ settings }: OrgChartPageClientProps
               }`}
             >
               <Building2 className="w-3.5 h-3.5" />
-              <span>Mô hình quản trị hệ thống</span>
+              <span>{subTabsConfig.managementModelTabLabel}</span>
             </button>
           </div>
         </div>
@@ -751,7 +816,6 @@ export default function OrgChartPageClient({ settings }: OrgChartPageClientProps
         {/* Active Tab Content */}
         {isOrgChart ? (
           <>
-            {/* Mobile/Tablet View Mode Switcher for Org Chart */}
             <div className="flex lg:hidden items-center justify-between gap-2 mb-4 bg-white border border-slate-200 rounded-[4px] p-1.5">
               <button
                 type="button"
@@ -780,23 +844,31 @@ export default function OrgChartPageClient({ settings }: OrgChartPageClientProps
             </div>
 
             <div className="hidden lg:block">
-              <OrgChartCanvas logoUrl={logoUrl} companyName={companyName} />
+              <OrgChartCanvas logoUrl={logoUrl} companyName={companyName} data={currentOrgChart} />
             </div>
 
             <div className="lg:hidden">
               {mobileMode === "cards" ? (
-                <MobileOrgHierarchy />
+                <MobileOrgHierarchy data={currentOrgChart} />
               ) : (
                 <div className="overflow-x-auto pb-3 -mx-2 px-2">
                   <div className="min-w-[1060px]">
-                    <OrgChartCanvas logoUrl={logoUrl} companyName={companyName} />
+                    <OrgChartCanvas
+                      logoUrl={logoUrl}
+                      companyName={companyName}
+                      data={currentOrgChart}
+                    />
                   </div>
                 </div>
               )}
             </div>
           </>
         ) : (
-          <ManagementModelCanvas logoUrl={logoUrl} companyName={companyName} />
+          <ManagementModelCanvas
+            logoUrl={logoUrl}
+            companyName={companyName}
+            modelData={currentModelData}
+          />
         )}
       </div>
     </div>

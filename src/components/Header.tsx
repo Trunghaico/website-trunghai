@@ -51,8 +51,8 @@ export default function Header({
     settings?.headerCtaText || "Hotline 24/7";
 
   const navLinks = useMemo<NavItem[]>(
-    () => parseHeaderNavItems(settings?.headerNavItemsJson),
-    [settings?.headerNavItemsJson]
+    () => parseHeaderNavItems(settings?.headerNavItemsJson, settings?.aboutMenuCustomized),
+    [settings?.headerNavItemsJson, settings?.aboutMenuCustomized]
   );
 
   useEffect(() => {

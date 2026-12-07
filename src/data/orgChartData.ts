@@ -138,6 +138,27 @@ export const orgChartData: OrgChartData = {
   memberUnitsTitle: "CÁC CÔNG TY THÀNH VIÊN/ĐƠN VỊ TRỰC THUỘC",
 };
 
+export interface AboutSubTabsConfig {
+  badgeText: string;
+  orgChartTabLabel: string;
+  managementModelTabLabel: string;
+  orgChartHeading: string;
+  managementModelHeading: string;
+  orgChartSubtitle: string;
+  managementModelSubtitle: string;
+}
+
+export const defaultAboutSubTabs: AboutSubTabsConfig = {
+  badgeText: "Bộ máy điều hành & Quản trị",
+  orgChartTabLabel: "Sơ đồ tổ chức",
+  managementModelTabLabel: "Mô hình quản trị hệ thống",
+  orgChartHeading: "SƠ ĐỒ TỔ CHỨC",
+  managementModelHeading: "MÔ HÌNH QUẢN TRỊ HỆ THỐNG",
+  orgChartSubtitle: "Cơ cấu quản trị, điều hành và hệ thống các ban chuyên môn của",
+  managementModelSubtitle:
+    "Hệ thống quản trị liên kết giữa TRUNG HẢI GROUP và các công ty thành viên trực thuộc.",
+};
+
 export interface SubsidiaryCompany {
   id: "phu-minh" | "thanh-phat" | "trung-nam";
   logoLabel: string;
@@ -192,4 +213,45 @@ export const managementModelData: ManagementModelData = {
     },
   ],
 };
+
+function safeParseJson<T>(raw: string | undefined, fallback: T): T {
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      return { ...fallback, ...parsed };
+    }
+  } catch {
+    // Fallback to default data
+  }
+  return fallback;
+}
+
+export function parseAboutSubTabs(raw?: string): AboutSubTabsConfig {
+  return safeParseJson(raw, defaultAboutSubTabs);
+}
+
+export function parseOrgChartData(raw?: string): OrgChartData {
+  const parsed = safeParseJson(raw, orgChartData);
+  return {
+    ...orgChartData,
+    ...parsed,
+    departments:
+      Array.isArray(parsed.departments) && parsed.departments.length > 0
+        ? parsed.departments
+        : orgChartData.departments,
+  };
+}
+
+export function parseManagementModelData(raw?: string): ManagementModelData {
+  const parsed = safeParseJson(raw, managementModelData);
+  return {
+    ...managementModelData,
+    ...parsed,
+    subsidiaries:
+      Array.isArray(parsed.subsidiaries) && parsed.subsidiaries.length > 0
+        ? parsed.subsidiaries
+        : managementModelData.subsidiaries,
+  };
+}
 

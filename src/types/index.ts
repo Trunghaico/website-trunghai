@@ -100,6 +100,12 @@ export interface CompanySettings {
   headerEmail?: string;
   headerCtaText?: string;
   headerNavItemsJson?: string;
+  aboutMenuCustomized?: boolean | string;
+
+  // Cấu hình Menu & Trang Giới thiệu / Sơ đồ tổ chức
+  aboutSubTabsJson?: string;
+  orgChartJson?: string;
+  managementModelJson?: string;
 
   // Cấu hình Footer
   footerCompanyName?: string;
