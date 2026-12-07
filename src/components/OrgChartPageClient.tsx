@@ -118,10 +118,7 @@ function OrgChartCanvas({ logoUrl, companyName }: { logoUrl: string; companyName
           </div>
 
           <div className="flex flex-col items-start">
-            <div className="bg-[#0e1b44] text-white font-black text-sm sm:text-[15px] uppercase tracking-wide px-4 py-1.5 rounded-[3px] shadow-sm">
-              {orgChartData.sectionBadge}
-            </div>
-            <div className="bg-[#0a1333] text-white font-black text-sm sm:text-[15px] uppercase tracking-wide px-4 py-1.5 rounded-[3px] shadow-md border-t border-white/15">
+            <div className="bg-[#0e1b44] text-white font-black text-sm sm:text-[15px] uppercase tracking-wide px-4 py-1.5 rounded-[3px] shadow-md">
               {orgChartData.title}
             </div>
           </div>

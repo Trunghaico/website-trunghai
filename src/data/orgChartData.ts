@@ -11,7 +11,6 @@ export interface OrgDepartment {
 
 export interface OrgChartData {
   companyName: string;
-  sectionBadge: string;
   title: string;
   chairman: {
     title: string;
@@ -43,7 +42,6 @@ export interface OrgChartData {
 
 export const orgChartData: OrgChartData = {
   companyName: "CÔNG TY CỔ PHẦN XÂY DỰNG VÀ ĐẦU TƯ TRUNG HẢI",
-  sectionBadge: "THÔNG TIN CHUNG",
   title: "SƠ ĐỒ TỔ CHỨC",
   chairman: {
     title: "CHỦ TỊCH HĐQT TRUNG HẢI GROUP",
